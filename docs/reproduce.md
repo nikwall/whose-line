@@ -3,8 +3,8 @@
 Python 3.10 or newer, about 2 GB of free disk space and an internet connection. No other software is needed.
 
 ```bash
-git clone https://github.com/nikwall/REPO_NAME.git
-cd REPO_NAME
+git clone https://github.com/nikwall/whose-line.git
+cd whose-line
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

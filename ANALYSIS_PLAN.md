@@ -1,6 +1,6 @@
 # Analysis plan
 
-Fixed on 18 December 2026, 06:00 CET, before any out-of-sample result was computed. The git history records the time.
+Fixed on 18 December 2026, before any out-of-sample result was computed. The git history records the time.
 
 ## What I had already seen
 

@@ -73,7 +73,7 @@ You need Python 3.10 or newer and 2 GB of disk space. The first step downloads t
 [SkillCorner/opendata](https://github.com/SkillCorner/opendata), pinned to one commit.
 
 ```bash
-git clone https://github.com/nikwall/REPO_NAME.git && cd REPO_NAME
+git clone https://github.com/nikwall/whose-line.git && cd whose-line
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt && pip install -e .
 whoseline reproduce    # download 1.8 GB, build sample (1 min), run tests (10 min), draw figures
