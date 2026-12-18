@@ -116,6 +116,30 @@ def team_match_effects(org: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return out, info
 
 
+def between_team_shares(org: pd.DataFrame, rank: pd.DataFrame) -> dict:
+    """What the differences between teams consist of (not in the plan, descriptive, in sample).
+
+    Each share is the covariance of a part with the raw team mean, divided by the variance of the raw team mean,
+    with teams weighted by their moments. `line_height` splits the raw ranking into ball position, opponents and the
+    team's own effect. `ball_position` splits the mean ball position while a team defends into its opponents and
+    the remainder attributed to the team itself, which with one to seven matches per team includes chance.
+    """
+    def share(part, raw, w):
+        dm = lambda x: x - np.average(x, weights=w)
+        return float(np.sum(w * dm(part) * dm(raw)) / np.sum(w * dm(raw) ** 2))
+
+    w = rank["frames"].to_numpy(float)
+    raw = rank["raw_vs_league_m"].to_numpy()
+    line = {k: share(rank[c].to_numpy(), raw, w)
+            for k, c in (("ball", "ball_part_m"), ("opponent", "opponent_part_m"), ("own", "effect_m"))}
+    f = fit(collapse(org, "ball_height", [D, A], CL), [D, A], connect=CONNECT)
+    t = org.assign(_opp=org[A].map(f.effects[A]), _own=org[D].map(f.effects[D])).groupby(D).agg(
+        raw=("ball_height", "mean"), opponent=("_opp", "mean"), own=("_own", "mean"), n=("_opp", "size"))
+    w = t["n"].to_numpy(float)
+    ball = {k: share(t[k].to_numpy(), t["raw"].to_numpy(), w) for k in ("opponent", "own")}
+    return {"line_height": line, "ball_position": ball}
+
+
 def run(shape: pd.DataFrame, out_dir: Path, draws: int = 999) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -158,7 +182,8 @@ def run(shape: pd.DataFrame, out_dir: Path, draws: int = 999) -> dict:
         "sample": {"moments_all": int(len(S["all_phases"])), "moments_organised": int(len(org)),
                    "matches": int(org[CL].nunique()), "teams": int(org[D].nunique()),
                    "minutes_organised": float(len(org) / 2 / 60)},
-        "tests": table.to_dict(orient="records"), "rankings": info, "full_sample_fits": descr, "draws": draws,
+        "tests": table.to_dict(orient="records"), "rankings": info, "full_sample_fits": descr,
+        "between_team_shares": between_team_shares(org, rank), "draws": draws,
     }
     with open(out_dir / "summary.json", "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)

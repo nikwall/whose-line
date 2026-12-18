@@ -42,7 +42,7 @@ def fig_rankings(results: Path) -> Path:
     ax.set_xlabel("Metres relative to the league (team's matches in brackets)")
     ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.12), frameon=False, fontsize=8.5, handletextpad=0.3, ncol=2,
               columnspacing=1.2)
-    ax.set_title("Most of what looks like a team's high or deep line is the ball and the opponent",
+    ax.set_title("Most of what looks like a team's high or deep line is where the ball was",
                  loc="left", fontsize=11, color=INK, pad=10)
     out = results / "fig1_rankings.png"
     fig.savefig(out)

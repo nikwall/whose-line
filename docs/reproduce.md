@@ -17,7 +17,7 @@ whoseline reproduce                # or: python -m whoseline reproduce
 1. downloads `matches.json` and, for each of the 20 matches, the match sheet, the phases of play and the tracking file from
    [SkillCorner/opendata](https://github.com/SkillCorner/opendata), pinned to commit `4340d27` (about 1.8 GB, into `data/skillcorner/`),
 2. reads every fifth tracking frame with the ball in play into one table of defending moments (`data/shape_2hz.csv.gz`, about 1 minute),
-3. runs the tests fixed in `ANALYSIS_PLAN.md`, with 999 permutations each (about 12 minutes), and writes the tables to `results/`,
+3. runs the tests fixed in `ANALYSIS_PLAN.md`, with 999 permutations each (about 9 minutes), and writes the tables to `results/`,
 4. draws the two figures into `results/`.
 
 If you already have a clone of SkillCorner's repository with the Git LFS files pulled, skip the download:
@@ -38,5 +38,5 @@ The single steps are `whoseline download`, `whoseline prepare`, `whoseline analy
 | `results/out_of_sample_by_match.csv` | the same gains for each held-out match |
 | `results/permutation_null.csv` | the 999 gains with shuffled team labels, per test |
 | `results/team_rankings.csv` | raw and adjusted line height per team, standard errors, shrinkage |
-| `results/summary.json` | sample sizes, variance decompositions, all tests |
+| `results/summary.json` | sample sizes, variance decompositions, differences between teams, all tests |
 | `results/fig1_rankings.png`, `results/fig2_out_of_sample.png` | the two figures |
