@@ -1,0 +1,252 @@
+{
+  "sample": {
+    "moments_all": 124469,
+    "moments_organised": 96729,
+    "matches": 20,
+    "teams": 13,
+    "minutes_organised": 806.075
+  },
+  "tests": [
+    {
+      "label": "H1 line height: defending team | ball, opponent",
+      "outcome": "line_height",
+      "small": "ball_bin+attacking_team_id",
+      "big": "ball_bin+defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 96729,
+      "mse_small": 29.67422379647322,
+      "mse_big": 29.665761290666442,
+      "gain_m2": 0.008462505806779319,
+      "gain_share": 0.0002851803593860166,
+      "rmse_gain_cm": 0.07768018774561014,
+      "p_value": 0.036,
+      "null_p95_share": -0.003363630039928671,
+      "matches_with_gain": 10
+    },
+    {
+      "label": "H2 line height: attacking team | ball, defender",
+      "outcome": "line_height",
+      "small": "ball_bin+defending_team_id",
+      "big": "ball_bin+defending_team_id+attacking_team_id",
+      "permuted": "attacking_team_id",
+      "n_obs": 96729,
+      "mse_small": 28.81446080325662,
+      "mse_big": 29.665761290666442,
+      "gain_m2": -0.8513004874098229,
+      "gain_share": -0.029544210222167636,
+      "rmse_gain_cm": -7.8718150608459325,
+      "p_value": 0.354,
+      "null_p95_share": -0.001237844687632116,
+      "matches_with_gain": 8
+    },
+    {
+      "label": "H3 ball height: defending team | opponent",
+      "outcome": "ball_height",
+      "small": "attacking_team_id",
+      "big": "defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 96729,
+      "mse_small": 600.6451113851416,
+      "mse_big": 601.358085966404,
+      "gain_m2": -0.7129745812624151,
+      "gain_share": -0.0011870147076003526,
+      "rmse_gain_cm": -1.4541401191497272,
+      "p_value": 0.046,
+      "null_p95_share": -0.0023424081072928255,
+      "matches_with_gain": 9
+    },
+    {
+      "label": "H3 ball height: attacking team | defender",
+      "outcome": "ball_height",
+      "small": "defending_team_id",
+      "big": "defending_team_id+attacking_team_id",
+      "permuted": "attacking_team_id",
+      "n_obs": 96729,
+      "mse_small": 609.0842058577194,
+      "mse_big": 601.358085966404,
+      "gain_m2": 7.72611989131542,
+      "gain_share": 0.012684814048716644,
+      "rmse_gain_cm": 15.702782396444803,
+      "p_value": 0.018,
+      "null_p95_share": 0.0013013328427325906,
+      "matches_with_gain": 11
+    },
+    {
+      "label": "H4 raw line height: defending team | opponent",
+      "outcome": "line_height",
+      "small": "attacking_team_id",
+      "big": "defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 96729,
+      "mse_small": 198.83685830698414,
+      "mse_big": 198.62863531601087,
+      "gain_m2": 0.2082229909732689,
+      "gain_share": 0.001047205194983485,
+      "rmse_gain_cm": 0.7385229267608651,
+      "p_value": 0.034,
+      "null_p95_share": -0.005580634600014263,
+      "matches_with_gain": 12
+    },
+    {
+      "label": "H4 raw line height: attacking team | defender",
+      "outcome": "line_height",
+      "small": "defending_team_id",
+      "big": "defending_team_id+attacking_team_id",
+      "permuted": "attacking_team_id",
+      "n_obs": 96729,
+      "mse_small": 198.9230515832593,
+      "mse_big": 198.62863531601087,
+      "gain_m2": 0.2944162672484367,
+      "gain_share": 0.0014800510293057148,
+      "rmse_gain_cm": 1.0441190843463843,
+      "p_value": 0.047,
+      "null_p95_share": 0.0003407372121070682,
+      "matches_with_gain": 7
+    },
+    {
+      "label": "Robustness H1 (all_phases)",
+      "outcome": "line_height",
+      "small": "ball_bin+attacking_team_id",
+      "big": "ball_bin+defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 124469,
+      "mse_small": 35.80953057793983,
+      "mse_big": 35.33293913160808,
+      "gain_m2": 0.4765914463317529,
+      "gain_share": 0.013309067129334365,
+      "rmse_gain_cm": 3.9954823196918454,
+      "p_value": 0.012,
+      "null_p95_share": -0.0017538574421695776,
+      "matches_with_gain": 10
+    },
+    {
+      "label": "Robustness H1 (bins_10m)",
+      "outcome": "line_height",
+      "small": "ball_bin+attacking_team_id",
+      "big": "ball_bin+defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 96729,
+      "mse_small": 31.307961178012164,
+      "mse_big": 31.278199946155663,
+      "gain_m2": 0.029761231856500814,
+      "gain_share": 0.0009505962936162822,
+      "rmse_gain_cm": 0.2660092635171196,
+      "p_value": 0.034,
+      "null_p95_share": -0.003068460952556469,
+      "matches_with_gain": 10
+    },
+    {
+      "label": "Robustness H1 (deepest_detected)",
+      "outcome": "line_height",
+      "small": "ball_bin+attacking_team_id",
+      "big": "ball_bin+defending_team_id+attacking_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 45223,
+      "mse_small": 28.34996133967233,
+      "mse_big": 28.48945318991754,
+      "gain_m2": -0.1394918502452107,
+      "gain_share": -0.004920354161118689,
+      "rmse_gain_cm": -1.30830609929653,
+      "p_value": 0.067,
+      "null_p95_share": 0.001755083066460638,
+      "matches_with_gain": 9
+    },
+    {
+      "label": "Exploratory: defending team | ball",
+      "outcome": "line_height",
+      "small": "ball_bin",
+      "big": "ball_bin+defending_team_id",
+      "permuted": "defending_team_id",
+      "n_obs": 96729,
+      "mse_small": 29.012258927170585,
+      "mse_big": 28.81446080325662,
+      "gain_m2": 0.1977981239139659,
+      "gain_share": 0.006817742955158994,
+      "rmse_gain_cm": 1.8392616973382125,
+      "p_value": 0.01,
+      "null_p95_share": -0.001979964800175603,
+      "matches_with_gain": 12
+    },
+    {
+      "label": "Exploratory: attacking team | ball",
+      "outcome": "line_height",
+      "small": "ball_bin",
+      "big": "ball_bin+attacking_team_id",
+      "permuted": "attacking_team_id",
+      "n_obs": 96729,
+      "mse_small": 29.01225892717059,
+      "mse_big": 29.674223796473207,
+      "gain_m2": -0.6619648693026186,
+      "gain_share": -0.02281672967845584,
+      "rmse_gain_cm": -6.110233551253241,
+      "p_value": 0.438,
+      "null_p95_share": -0.003046158945755718,
+      "matches_with_gain": 9
+    }
+  ],
+  "rankings": {
+    "tau_m": 1.2346680695474643,
+    "r2": 0.8595782809109004,
+    "n_obs": 96729,
+    "variance_shares": {
+      "Var(ball_bin)": 0.8374406765290376,
+      "Var(defending_team_id)": 0.006376667733191661,
+      "Var(attacking_team_id)": 0.0032291776504484483,
+      "2Cov(ball_bin,defending_team_id)": 0.013488118397672572,
+      "2Cov(ball_bin,attacking_team_id)": 0.002581722945571777,
+      "2Cov(defending_team_id,attacking_team_id)": -0.003538082345021535,
+      "residual": 0.1404217190890996
+    },
+    "team_match": {
+      "team_matches": 40,
+      "parameters": 25,
+      "residual_dof": 15,
+      "match_to_match_sd_m": 0.9014956101093102,
+      "tau_m": 0.997778157358302
+    }
+  },
+  "full_sample_fits": {
+    "line_B": {
+      "r2": 0.8536295434462731,
+      "n_obs": 96729,
+      "variance_shares": {
+        "Var(ball_bin)": 0.8536295434462733,
+        "residual": 0.14637045655372694
+      }
+    },
+    "line_BDA": {
+      "r2": 0.8595782809109004,
+      "n_obs": 96729,
+      "variance_shares": {
+        "Var(ball_bin)": 0.8374406765290376,
+        "Var(defending_team_id)": 0.006376667733191661,
+        "Var(attacking_team_id)": 0.0032291776504484483,
+        "2Cov(ball_bin,defending_team_id)": 0.013488118397672572,
+        "2Cov(ball_bin,attacking_team_id)": 0.002581722945571777,
+        "2Cov(defending_team_id,attacking_team_id)": -0.003538082345021535,
+        "residual": 0.1404217190890996
+      }
+    },
+    "line_DA": {
+      "r2": 0.052382221209799296,
+      "n_obs": 96729,
+      "variance_shares": {
+        "Var(defending_team_id)": 0.038876116094109195,
+        "Var(attacking_team_id)": 0.03358268259307451,
+        "2Cov(defending_team_id,attacking_team_id)": -0.020076577477384967,
+        "residual": 0.9476177787902007
+      }
+    },
+    "ball_DA": {
+      "r2": 0.03639619322519372,
+      "n_obs": 96729,
+      "variance_shares": {
+        "Var(defending_team_id)": 0.02121254639208581,
+        "Var(attacking_team_id)": 0.026834818430097874,
+        "2Cov(defending_team_id,attacking_team_id)": -0.011651171596990355,
+        "residual": 0.9636038067748064
+      }
+    }
+  },
+  "draws": 999
+}
