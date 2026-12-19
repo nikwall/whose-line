@@ -6,7 +6,7 @@
 
 In the SkillCorner A-League data, Melbourne City's back line stands 38 meters from its own goal, and Melbourne Victory's stands at 34.
 Does that mean City is the braver team?
-The four meters can have three reasons: the Team iself, the ball, or the opponent.
+The four meters can have three reasons: the team itself, the ball, or the opponent.
 
 The answer matters for clubs.
 The team's own share will return next week, but the opponent will be a new one, and the ball might be somewhere else as well.
@@ -55,7 +55,7 @@ There, the right names win 933 rounds (p = 0.067), and the gain itself is negati
 ![Out-of-sample gains](results/fig2_out_of_sample.png)
 
 **Back to Melbourne.**
-The whole difference between City and Victory is caused by the position of the ball.
+The whole difference between City and Victory comes from the position of the ball.
 While City defended, the ball was on average 63 meters from its goal, compared with 55 meters for Victory.
 At the same ball position, both lines stand at 34 meters.
 Hence, City does not look braver.
@@ -63,8 +63,8 @@ Hence, City does not look braver.
 ## What clubs can do with it
 
 **After a match:** Central Coast stood 2.2 meters deeper than the average team.
-Of these, only 0.3 from the team itself, 1.5 meters come from the position of ball, and 0.4 from the opponents.
-The staff, fans, and media should therefore rather ask how the ball got there before they blame the defenders.
+Of these, only 0.3 meters come from the team itself, 1.5 from the position of the ball, and 0.4 from the opponents.
+The staff, fans, and media should therefore ask how the ball got there before they blame the defenders.
 
 **Before a match:** If a team brings the ball ten meters closer to the other goal, it can expect the other line about five meters deeper.
 
